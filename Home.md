@@ -1,16 +1,69 @@
 
-### Project Overview
+## Project Overview
 * Modularity is a topic of discussion that holds considerable weight within the realm of electronics and technology. Modularity refers to the breaking down of a system into individual, swappable modules that continue to work as one single system. Tech giants like Apple and Samsung tend to house their platforms within closed "ecosystems" that operate best with their propietary architecture and systems, 
 
-### System/Project Scope
-* The project includes an accurate internal clock synced through NTP to atomic clock servers, temperature and humidity readings from an OpenWeatherMap API key, load balancing between the ESP32 and a Raspberry Pi Zero 2. The Pi Zero 2 
-* This project will not deliver a watch that completely functionally replaces a traditional Apple or Samsung watch. Due to propietary architecture, it is not entirely possible to include deep IoS and Samsung integration as it is "walled" to work within their ecosystem and not with third party manufacturers. 
+## System/Project Scope
+* The project includes an accurate internal clock synced through NTP to atomic clock servers, temperature and humidity readings from an OpenWeatherMap API key, load balancing between the ESP32 and a Raspberry Pi Zero 2. The Pi Zero 2 sends time and weather information to the ESP32 for displaying onto the UI. 
+* This project will not deliver a watch that completely functionally replaces a traditional Apple or Samsung watch. Due to propietary architecture, it is not entirely possible to include deep IoS and Samsung integration as it is "walled" to work within their ecosystem and not with third party manufacturers. Instead, this project aims to demonstrate concepts of modularity, custom system design, and system communications with considerable room for improvement.
 
-### Architecture/Workflow Overview
-* 
+## Architecture/Workflow Overview
+* The pipboy is 3D printed, utilizing [SurvivorGrim's](https://github.com/SurvivorGrim/PipBoy-Pi5/tree/main) STL files. Since these files are designed specifically for a Raspberry Pi 5, it would be a great avenue to expand this projects overall integrity by modifying the files to better house its components.
+* The system is designed around a split architecture:
 
-### Setup/Usage Instructions
-* 
+### Raspberry Pi Zero 2 (Backend)
+* Connects to Wi-Fi
+* Syncs time using NTP
+* Fetches weather data from external APIs
+* Sends processed data to the ESP32 via UART
+### ESP32 (Frontend / UI Controller)
+* Handles user input (rotary encoder, buttons)
+* Renders the graphical interface on the TFT display
+* Receives and parses data from the Pi
+* Updates the UI accordingly
 
-### Ethical, Security, Risk Considerations
-* The integration of the ESP32 and the Pi requires balancing between 
+This separation allows each component to focus on specific responsibilities, improving performance and simplifying debugging.
+* The parts list can be found below:
+1. [Aokin ESP32](https://www.amazon.com/Aokin-ESP-WROOM-32-Development-Bluetooth-Microcontroller/dp/B08NW77465?th=1) 
+2. [Raspberry Pi 0 Two](https://www.amazon.com/Zero-Pre-Soldered-Color-Coded-Quad-Core-Bluetooth/dp/B0DS68NPGF/ref=sr_1_2?crid=19AGDV51G78GR&dib=eyJ2IjoiMSJ9.YW8mQbgF1VmhkLsXpN_K-hgvqO0EXNef2XYx1c0g7lm1JSjDhY8TZ7qZVbrjDFT3d7mP05ouV-JFk01jroHZWnXfvzqw3HnuqAGmHnavgojX6UJZdWC7q2_rx3HyjMstsEjvqBGlcM7cUTmw_zRQdJlF6xB7ImhMYT_77iyU9n3eowaSSYuYtyuI_IIaJL_qBEU3ZvXjljpE_mT0uRhiI_ZN09ao_F4j8bAeTlS_sLw-Kjt0-ILZJ1gOkt_QZy5shYXKHehLVI6EvY1emR7v5ViUusYKPQ2sFmtvR1AP9rk.sfu6S2wWBXiqDxjMaXfaKyysvgikIG0aIhJsGn0Xf-w&dib_tag=se&keywords=pi+zero+2+w&qid=1777406392&s=electronics&sprefix=pi+%2Celectronics%2C133&sr=1-2)
+3. 
+
+## Setup/Usage Instructions
+### Hardware Setup
+* Connect the ESP32, TFT display, and input devices (rotary encoder/buttons)
+* Power the system using a LiPo battery routed through a charging module (TP4057) and a boost converter (MT3608 set to ~5V)
+* Connect the Raspberry Pi Zero 2 to the same power rail
+* Establish UART communication:
+Pi TX → ESP32 RX
+Pi RX → ESP32 TX
+* Common ground between all components
+### Software Setup (Raspberry Pi)
+Configure Wi-Fi access
+Install required Python libraries (e.g., requests, time, serial)
+Set up scripts to:
+Sync time via NTP
+Fetch weather data from OpenWeatherMap
+Send formatted data over UART
+### Software Setup (ESP32)
+Upload firmware handling:
+UART data parsing
+UI rendering on the TFT display
+Input handling with proper debounce logic
+Usage
+Power on the device
+The Pi retrieves and sends updated data
+The ESP32 displays information and allows navigation through menus using the encoder
+
+## Ethical, Security, Risk Considerations
+* The integration of multiple hardware components introduces considerations related to system reliability, data handling, and physical safety:
+
+### Security
+* API keys (e.g., OpenWeatherMap) must be stored securely on the Raspberry Pi and not exposed in public repositories 
+* Network communication should be limited to trusted connections
+### System Reliability
+* Clear separation between backend (Pi) and frontend (ESP32) reduces the likelihood of total system failure
+* UART communication must be validated to prevent corrupted or partial data from affecting the UI
+### Power and Hardware Safety
+* Proper voltage regulation is critical to prevent damage to components. It's advised to use a multimeter to set the MT3068
+* The LiPo battery system must be handled carefully to avoid overheating, overcharging, or short circuits
+### Ethical Considerations
+* This project emphasizes open design and learning rather than replicating proprietary systems. It avoids bypassing or exploiting restricted ecosystems and instead demonstrates alternative approaches to wearable technology

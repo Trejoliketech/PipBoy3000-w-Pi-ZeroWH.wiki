@@ -7,8 +7,8 @@
 * This project will not deliver a watch that completely functionally replaces a traditional Apple or Samsung watch. Due to propietary architecture, it is not entirely possible to include deep IoS and Samsung integration as it is "walled" to work within their ecosystem and not with third party manufacturers. Instead, this project aims to demonstrate concepts of modularity, custom system design, and system communications with considerable room for improvement.
 
 ## Architecture/Workflow Overview
-* The pipboy is 3D printed, utilizing [SurvivorGrim's](https://github.com/SurvivorGrim/PipBoy-Pi5/tree/main) STL files. Since these files are designed specifically for a Raspberry Pi 5, it would be a great avenue to expand this projects overall integrity by modifying the files to better house its components.
-* The system is designed around a split architecture:
+* The pipboy case is 3D printed, utilizing [SurvivorGrim's](https://github.com/SurvivorGrim/PipBoy-Pi5/tree/main) STL files. Since these files are designed specifically for a Raspberry Pi 5, it would be a great avenue to expand this projects overall strucutural integrity by modifying the files to better fit the components.
+* The system is designed around a split architecture: the ESP32 handles the user interface and controls while the Pi 0 Two handles retrieval of live data which is then communicated to the ESP32 over UART.
 
 ### Raspberry Pi Zero 2 (Backend)
 * Connects to Wi-Fi
@@ -25,10 +25,15 @@ This separation allows each component to focus on specific responsibilities, imp
 * The parts list can be found below:
 1. [Aokin ESP32](https://www.amazon.com/Aokin-ESP-WROOM-32-Development-Bluetooth-Microcontroller/dp/B08NW77465?th=1) 
 2. [Raspberry Pi 0 Two](https://www.amazon.com/Zero-Pre-Soldered-Color-Coded-Quad-Core-Bluetooth/dp/B0DS68NPGF/ref=sr_1_2?crid=19AGDV51G78GR&dib=eyJ2IjoiMSJ9.YW8mQbgF1VmhkLsXpN_K-hgvqO0EXNef2XYx1c0g7lm1JSjDhY8TZ7qZVbrjDFT3d7mP05ouV-JFk01jroHZWnXfvzqw3HnuqAGmHnavgojX6UJZdWC7q2_rx3HyjMstsEjvqBGlcM7cUTmw_zRQdJlF6xB7ImhMYT_77iyU9n3eowaSSYuYtyuI_IIaJL_qBEU3ZvXjljpE_mT0uRhiI_ZN09ao_F4j8bAeTlS_sLw-Kjt0-ILZJ1gOkt_QZy5shYXKHehLVI6EvY1emR7v5ViUusYKPQ2sFmtvR1AP9rk.sfu6S2wWBXiqDxjMaXfaKyysvgikIG0aIhJsGn0Xf-w&dib_tag=se&keywords=pi+zero+2+w&qid=1777406392&s=electronics&sprefix=pi+%2Celectronics%2C133&sr=1-2)
-3. 
+3. [TP4057 Charging Board](https://www.amazon.com/dp/B0CDWZ9MDC?ref=ppx_yo2ov_dt_b_fed_asin_title)
+4. [WAGO Connectors](https://www.amazon.com/dp/B06XGYXVXR?ref=ppx_yo2ov_dt_b_fed_asin_title)
+5. [Multimeter](https://www.amazon.com/dp/B0BYD32JZV?ref=ppx_yo2ov_dt_b_fed_asin_title)
+6. [3.5 in TFT Display](https://www.amazon.com/dp/B0DFWL9M9B?ref=ppx_yo2ov_dt_b_fed_asin_title)
 
 ## Setup/Usage Instructions
 ### Hardware Setup
+* For more detailed instructions regarding the construction of the pipboy itself, I heavily encourage checking out [SurvivorGrim's](https://github.com/SurvivorGrim/PipBoy-Pi5/tree/main) repository for instructions and a more indepth instruction list.
+
 * Connect the ESP32, TFT display, and input devices (rotary encoder/buttons)
 * Power the system using a LiPo battery routed through a charging module (TP4057) and a boost converter (MT3608 set to ~5V)
 * Connect the Raspberry Pi Zero 2 to the same power rail
@@ -54,7 +59,8 @@ The Pi retrieves and sends updated data
 The ESP32 displays information and allows navigation through menus using the encoder
 
 ## Ethical, Security, Risk Considerations
-* The integration of multiple hardware components introduces considerations related to system reliability, data handling, and physical safety:
+* The integration of multiple hardware components introduces considerations related to system reliability, data handling, and physical safety.
+* This project aims to serve as a reminder to the importance of keeping systems recognizable, serviceable, and understandable. Consumers should have a right to repair and service their systems without needing to rely exclusively on manufacturers.
 
 ### Security
 * API keys (e.g., OpenWeatherMap) must be stored securely on the Raspberry Pi and not exposed in public repositories 
